@@ -27,6 +27,15 @@ namespace ECommerceApp.Api.Controllers
             return Ok(session);
         }
 
+        [HttpGet]
+        public async Task<ActionResult<List<CommandeDto>>> GetMesCommandes()
+        {
+            var utilisateurId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            var commandes = await _commandeService.GetMesCommandes(utilisateurId);
+            return Ok(commandes);
+        }
+
         [HttpGet("{id:int}")]
         public async Task<ActionResult<CommandeDto>> Get(int id)
         {

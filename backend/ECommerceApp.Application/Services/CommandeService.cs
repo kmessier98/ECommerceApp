@@ -90,5 +90,12 @@ namespace ECommerceApp.Application.Services
 
             return _mapper.Map<CommandeDto>(commande);
         }
+
+        public async Task<List<CommandeDto>> GetMesCommandes(int utilisateurId)
+        {
+            var commandes = await _commandeRepository.GetByUtilisateurAsync(utilisateurId);
+
+            return _mapper.Map<List<CommandeDto>>(commandes);
+        }
     }
 }

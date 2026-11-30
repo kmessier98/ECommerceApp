@@ -36,6 +36,17 @@ namespace ECommerceApp.Infrastructure.Repositories
             throw new NotImplementedException();
         }
 
+        public async Task<IReadOnlyList<Commande>> GetByUtilisateurAsync(int utilisateurId)
+        {
+            return await _dbContext.Commandes
+                .Include(c => c.Articles)
+                    .ThenInclude(a => a.Produit)
+                .Where(c => c.UtilisateurId == utilisateurId)
+                .OrderByDescending(c => c.Id)   // les plus récentes d'abord
+                .AsNoTracking()                 // lecture seule, EF n'a pas besoin de suivre les entités
+                .ToListAsync();
+        }
+
         public async Task<Commande?> GetByAsync(Expression<Func<Commande, bool>> predicate)
         {
             return await _dbContext.Commandes

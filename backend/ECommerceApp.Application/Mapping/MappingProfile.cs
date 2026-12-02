@@ -30,8 +30,7 @@ namespace ECommerceApp.Application.Mapping
                 .ForMember(dest => dest.ResumePanier, opt => opt.Ignore());
             CreateMap<Commande, CommandeDto>();
             CreateMap<LigneCommande, LigneCommandeDto>()
-                .ForMember(dest => dest.ImageUrl, opt => opt.MapFrom(src => src.Produit.ImageUrl))
-                .ForMember(dest => dest.Couleur, opt => opt.MapFrom(src => CalculerCouleur(src.ProduitId)));
+                .ForMember(dest => dest.ImageUrl, opt => opt.MapFrom(src => src.Produit.ImageUrl));
         }
 
         //TODO données fictif pour le moment...
@@ -79,23 +78,6 @@ namespace ECommerceApp.Application.Mapping
                 7 => new DateTime(2026, 2, 18),
                 8 => new DateTime(2026, 4, 22),
                 _ => new DateTime(2026, 1, 1)
-            };
-        }
-
-        //TODO données fictif pour le moment...
-        private string CalculerCouleur(int productId)
-        {
-            return productId switch
-            {
-                1 => "#d8c7b3",
-                2 => "#c5d0c8",
-                3 => "#bccab0",
-                4 => "#e3b572",
-                5 => "#d7b8ab",
-                6 => "#d9bf92",
-                7 => "#b7bfcc",
-                8 => "#ead0a0",
-                _ => "#d8d8d8"
             };
         }
 

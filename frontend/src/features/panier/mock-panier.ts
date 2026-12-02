@@ -1,8 +1,8 @@
-import type { PanierDto } from './types'
+import type { Panier } from './types'
 
 // Test data matching docs/maquettes/Panier.png, shaped like the backend's PanierDto.
 // The totals are computed by the backend (CalculPanierService), so they are written out here.
-export const mockPanier: PanierDto = {
+export const mockPanier: Panier = {
   articles: [
     {
       produitId: 1,
@@ -10,7 +10,7 @@ export const mockPanier: PanierDto = {
       description: 'Couleur : charbon',
       prix: 38,
       quantite: 1,
-      couleur: '#d8c7b3',
+      imageUrl: '',
     },
     {
       produitId: 9,
@@ -18,7 +18,7 @@ export const mockPanier: PanierDto = {
       description: 'Goût riche · récolte 2026',
       prix: 16.5,
       quantite: 2,
-      couleur: '#e3b874',
+      imageUrl: '',
     },
     {
       produitId: 3,
@@ -26,7 +26,7 @@ export const mockPanier: PanierDto = {
       description: 'Cire de soya · 45 h',
       prix: 28,
       quantite: 1,
-      couleur: '#bfc9b1',
+      imageUrl: '',
     },
   ],
   resumePanier: {

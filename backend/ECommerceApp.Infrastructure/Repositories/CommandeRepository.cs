@@ -1,5 +1,6 @@
 ﻿using ECommerceApp.Application.Interfaces;
 using ECommerceApp.Domain.Entities;
+using ECommerceApp.Domain.Enums;
 using ECommerceApp.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
@@ -36,12 +37,12 @@ namespace ECommerceApp.Infrastructure.Repositories
             throw new NotImplementedException();
         }
 
-        public async Task<IReadOnlyList<Commande>> GetByUtilisateurAsync(int utilisateurId)
+        public async Task<IReadOnlyList<Commande>> GetByUtilisateurAsync(int utilisateurId, StatutCommande statut)
         {
             return await _dbContext.Commandes
                 .Include(c => c.Articles)
                     .ThenInclude(a => a.Produit)
-                .Where(c => c.UtilisateurId == utilisateurId)
+                .Where(c => c.UtilisateurId == utilisateurId && c.Statut == statut)
                 .OrderByDescending(c => c.Id)   // les plus récentes d'abord
                 .AsNoTracking()                 // lecture seule, EF n'a pas besoin de suivre les entités
                 .ToListAsync();

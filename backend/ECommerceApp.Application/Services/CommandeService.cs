@@ -93,7 +93,7 @@ namespace ECommerceApp.Application.Services
 
         public async Task<List<CommandeDto>> GetMesCommandes(int utilisateurId)
         {
-            var commandes = await _commandeRepository.GetByUtilisateurAsync(utilisateurId);
+            var commandes = await _commandeRepository.GetByUtilisateurAsync(utilisateurId, StatutCommande.Payee);
 
             return _mapper.Map<List<CommandeDto>>(commandes);
         }

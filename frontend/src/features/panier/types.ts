@@ -1,4 +1,4 @@
-export interface PanierDto {
+export interface Panier {
   articles: LignePanier[]
   resumePanier: ResumePanier | null
 }

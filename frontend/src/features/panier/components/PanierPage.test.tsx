@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import { mockPanier } from '../mock-panier'
-import type { PanierDto } from '../types'
+import type { Panier } from '../types'
 import { PanierPage } from './PanierPage'
 
 // fr-CA prices use no-break spaces before "$": normalize them for readable assertions.
@@ -14,7 +14,7 @@ const texte = (el: HTMLElement) => el.textContent?.replace(/\s/g, ' ')
  * Answers `GET /api/panier` with `panier`, and any PATCH or DELETE with `apresMutation`
  * (the backend returns the updated cart after each change).
  */
-function mockApi(panier: PanierDto, apresMutation: PanierDto = panier) {
+function mockApi(panier: Panier, apresMutation: Panier = panier) {
   const fetchMock = vi.fn().mockImplementation((_url: string, init?: RequestInit) => {
     const corps = init?.method ? apresMutation : panier
     return Promise.resolve(new Response(JSON.stringify(corps)))
@@ -54,7 +54,7 @@ describe('PanierPage', () => {
   it('sends the new quantity and shows the cart returned by the API', async () => {
     const user = userEvent.setup()
     // Subtotal of 137 $ reaches free shipping: 137 + 6,85 TPS + 13,67 TVQ
-    const apresMutation: PanierDto = {
+    const apresMutation: Panier = {
       articles: mockPanier.articles.map((a) => (a.produitId === 1 ? { ...a, quantite: 2 } : a)),
       resumePanier: {
         ...mockPanier.resumePanier!,
@@ -83,7 +83,7 @@ describe('PanierPage', () => {
 
   it('removes a line', async () => {
     const user = userEvent.setup()
-    const apresMutation: PanierDto = {
+    const apresMutation: Panier = {
       ...mockPanier,
       articles: mockPanier.articles.filter((a) => a.produitId !== 3),
     }

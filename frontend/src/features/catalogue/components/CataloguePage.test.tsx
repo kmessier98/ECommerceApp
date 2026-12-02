@@ -22,7 +22,7 @@ const PRODUITS: Produit[] = [
     badge: 'Nouveau',
     rangPopularite: 1,
     dateAjout: '2026-09-20',
-    couleur: '#d8c7b3',
+    imageUrl: '',
   },
   {
     id: 2,
@@ -33,7 +33,7 @@ const PRODUITS: Produit[] = [
     enPromotion: true,
     rangPopularite: 2,
     dateAjout: '2026-06-02',
-    couleur: '#c5d0c8',
+    imageUrl: '',
   },
   {
     id: 3,
@@ -44,7 +44,7 @@ const PRODUITS: Produit[] = [
     enPromotion: false,
     rangPopularite: 3,
     dateAjout: '2026-07-14',
-    couleur: '#bccab0',
+    imageUrl: '',
   },
   {
     id: 4,
@@ -56,7 +56,7 @@ const PRODUITS: Produit[] = [
     badge: 'Populaire',
     rangPopularite: 4,
     dateAjout: '2026-03-10',
-    couleur: '#e3b572',
+    imageUrl: '',
   },
   {
     id: 5,
@@ -68,7 +68,7 @@ const PRODUITS: Produit[] = [
     badge: 'Stock limité',
     rangPopularite: 5,
     dateAjout: '2026-08-28',
-    couleur: '#d7b8ab',
+    imageUrl: '',
   },
   {
     id: 6,
@@ -79,7 +79,7 @@ const PRODUITS: Produit[] = [
     enPromotion: true,
     rangPopularite: 6,
     dateAjout: '2026-05-05',
-    couleur: '#d9bf92',
+    imageUrl: '',
   },
   {
     id: 7,
@@ -91,7 +91,7 @@ const PRODUITS: Produit[] = [
     badge: 'Rupture',
     rangPopularite: 7,
     dateAjout: '2026-02-18',
-    couleur: '#b7bfcc',
+    imageUrl: '',
   },
   {
     id: 8,
@@ -102,7 +102,7 @@ const PRODUITS: Produit[] = [
     enPromotion: false,
     rangPopularite: 8,
     dateAjout: '2026-04-22',
-    couleur: '#ead0a0',
+    imageUrl: '',
   },
 ]
 

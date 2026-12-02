@@ -2,13 +2,13 @@ import { screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
-import type { CommandeDto } from '../types'
+import type { Commande } from '../types'
 import { ConfirmationPage } from './ConfirmationPage'
 
 // fr-CA prices use no-break spaces before "$": normalize them for readable assertions.
 const texte = (el: HTMLElement) => el.textContent?.replace(/\s/g, ' ')
 
-const commandePayee: CommandeDto = {
+const commandePayee: Commande = {
   id: 3,
   statut: 'Payee',
   dateCreation: '2026-10-21T18:11:43',
@@ -24,14 +24,14 @@ const commandePayee: CommandeDto = {
       nomProduit: 'Tuque en laine mérinos',
       prixUnitaire: 38,
       quantite: 2,
-      couleur: '#d8c7b3',
+      imageUrl: '',
     },
     {
       produitId: 2,
       nomProduit: 'Tasse en grès émaillé',
       prixUnitaire: 32,
       quantite: 1,
-      couleur: '#c5d0c8',
+      imageUrl: '',
     },
   ],
 }
